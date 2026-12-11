@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bright">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abirami Anthathi — Visual Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="title-group">
+        <h1>அபிராமி அந்தாதி · Abirami Anthathi</h1>
+        <p class="subtitle">Interactive Visual Explorer &amp; Guided Recitation (Kaappu &amp; Stanzas 1–10)</p>
+      </div>
+      <div class="header-controls">
+        <button id="btn-theme-toggle" class="theme-btn" type="button" aria-label="Switch between Bright and Dark mode">
+          🌙 Dark Mode
+        </button>
+        <label class="toggle-control" title="Automatically play recitation when selecting a verse unless paused">
+          <input type="checkbox" id="toggle-auto-recite" checked />
+          <span>Auto Recitation</span>
+        </label>
+        <label class="toggle-control" title="Highlight Anthathi chain links between ending and starting words">
+          <input type="checkbox" id="toggle-chain" checked />
+          <span>Anthathi Chain</span>
+        </label>
+        <label class="toggle-control" title="Show deeper symbolic & cosmic interpretations">
+          <input type="checkbox" id="toggle-esoteric" checked />
+          <span>Symbolic Insights</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="explorer-layout">
+    <!-- Left Sidebar: Stanza Navigation -->
+    <aside class="stanza-nav" aria-label="Stanza Navigation">
+      <div class="nav-header">
+        <h2>Verses</h2>
+        <span id="stanza-counter" class="badge">11 Verses</span>
+      </div>
+      <ul id="stanza-list" class="stanza-list"></ul>
+    </aside>
+
+    <!-- Center Stage: Verse, Visual Iconography, Audio Sync -->
+    <section class="stanza-stage">
+      <div class="stage-top-bar">
+        <button id="btn-prev" class="nav-btn" aria-label="Previous Verse">← Previous</button>
+        <div class="stanza-meta">
+          <span id="stanza-badge" class="stanza-pill">Kaappu</span>
+          <h2 id="stanza-title">தாரமர் கொன்றையும்...</h2>
+        </div>
+        <button id="btn-next" class="nav-btn" aria-label="Next Verse">Next →</button>
+      </div>
+
+      <!-- Visual Iconography Canvas -->
+      <div id="visual-container" class="visual-card" aria-live="polite"></div>
+
+      <!-- Tamil Verse with Word-by-Word / Line Sync -->
+      <div class="verse-card">
+        <div class="verse-header">
+          <span class="label">Original Tamil Verse (மூலப் பாடல்)</span>
+          <span id="chain-indicator" class="chain-tag"></span>
+        </div>
+        <div id="tamil-verse" class="tamil-text" lang="ta"></div>
+        <div id="transliteration" class="transliteration-text"></div>
+      </div>
+
+      <!-- Guided Audio & Recitation Bar -->
+      <div class="audio-card">
+        <div class="audio-row">
+          <button id="btn-play-pause" class="primary-btn">⏸ Pause Recitation</button>
+          <button id="btn-phrase-step" class="secondary-btn" title="Play one line at a time and pause">Step Line</button>
+          <label class="toggle-control small" title="Keep recitation paused for the current verse unless resumed">
+            <input type="checkbox" id="toggle-pause-verse" />
+            <span>Pause this verse</span>
+          </label>
+          <label class="toggle-control small">
+            <input type="checkbox" id="toggle-auto-pause" />
+            <span>Auto-pause per line</span>
+          </label>
+          <label class="toggle-control small">
+            <input type="checkbox" id="toggle-auto-advance" checked />
+            <span>Auto-navigate verse</span>
+          </label>
+          <select id="playback-rate" class="rate-select" aria-label="Playback Speed">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+          </select>
+        </div>
+        <div class="progress-row">
+          <span id="time-current">0:00</span>
+          <input type="range" id="audio-scrubber" min="0" max="100" value="0" step="0.1" aria-label="Audio Progress" />
+          <span id="time-total">0:00</span>
+        </div>
+        <p id="audio-status" class="audio-hint">Site audio plays directly with a 2-second pause between verses; system voice is disabled for testing.</p>
+        <audio id="verse-audio" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- Right Panel: Meaning, Word Breakdown & Symbolic Insights -->
+    <aside class="insights-panel">
+      <div class="panel-section">
+        <h3>Essence &amp; Meaning</h3>
+        <p id="english-meaning" class="meaning-text"></p>
+      </div>
+
+      <div class="panel-section">
+        <h3>Key Tamil Lexicon</h3>
+        <dl id="glossary-list" class="glossary-list"></dl>
+      </div>
+
+      <div id="esoteric-panel" class="panel-section esoteric-box">
+        <h3>Cosmic &amp; Symbolic Layer</h3>
+        <p id="esoteric-text" class="esoteric-text"></p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <span>
+        Reference &amp; Devotional Credits:
+        <a href="https://valmikiramayanam.in/?p=6348" target="_blank" rel="noopener noreferrer">https://valmikiramayanam.in/?p=6348</a>
+      </span>
+      <span class="footer-note">Supports Bright &amp; Dark modes · Abirami Anthathi (Kaappu &amp; Stanzas 1–10)</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="visuals.js"></script>
+  <script src="vocal.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
